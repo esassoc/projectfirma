@@ -2,7 +2,7 @@
 
 > Never put secret values here. Reference Secret Server entries by name.
 
-Target: GeoServer **3.0.1**, Temurin **JDK 21.0.12.101**, Jetty 12 (bundled), Windows service `GeoServerProjectFirma` (Jetty 127.0.0.1:8258), behind IIS. Public URLs are unchanged:
+Target: GeoServer **3.0.2** (set up on 3.0.1; upgraded 2026-11-30, see Part F), Temurin **JDK 21.0.12.101**, Jetty 12 (bundled), Windows service `GeoServerProjectFirma` (Jetty 127.0.0.1:8258), behind IIS. Public URLs are unchanged:
 - local: `https://localhost-mapserver.projectfirma.com/geoserver/`
 - QA: `https://qa-mapserver.projectfirma.com/geoserver/`
 - prod: `https://mapserver.projectfirma.com/geoserver/`
@@ -299,4 +299,37 @@ Once PF-2844 is committed, `release.cmd` runs `make.cmd geoserver <env> release`
 2. CORS needs no reapplying; it lives in `global.xml`.
 3. Start it against the SVN data_dir, record any migrated files (as in A16), run the A10/A11 checks and the browser check.
 4. Rebuild the zip (A16) and update this runbook's version numbers.
-5. Roll out (every devrig and QA/prod, after the new zip is committed): stop `GeoServerProjectFirma`, delete `C:\Program Files\GeoServerProjectFirma`, then run `.\Install-GeoServer.ps1 -Env <env>`. The script only unzips when that folder is missing. It reuses the existing service registration, so the logon account is kept, and it reapplies the QA/prod data-dir line and the folder permissions. The data_dir and per-box `security\` live outside the install folder and aren't touched. *(Upgrade path not yet tested; first used for the next GeoServer version.)*
+5. Roll out (every devrig and QA/prod, after the new zip is committed): stop `GeoServerProjectFirma`, delete `C:\Program Files\GeoServerProjectFirma`, then run `.\Install-GeoServer.ps1 -Env <env>`. The script only unzips when that folder is missing. It reuses the existing service registration, so the logon account is kept, and it reapplies the data-dir line (every env, local included) and the folder permissions. The data_dir and per-box `security\` live outside the install folder and aren't touched. *(Upgrade path first used for 3.0.2.)*
+
+### 3.0.2 upgrade (2026-11-30)
+Why: 3.0.2 fixes the unauthenticated WFS stored-query XInclude file read, the `x/WFS` service-rule bypass (CVE-2026-129243), GetFeatureById injection (CVE-2026-120705), remember-me admin session forgery (CVE-2026-129245, critical) and others. On 2026-11-27, QA (wallowa) got unauthenticated CreateStoredQuery probes. They targeted Linux paths only, so nothing was read. Prod showed no attempts.
+
+How the zip was built (no installer run, no admin needed). The repeatable method for the next version:
+- Unpack `GeoServer-3.0.1-winsetup.exe` and `GeoServer-3.0.2-winsetup.exe` with 7-Zip (`7z x`). Ignore `$_17_` (the installer's sample data_dir) and `$PLUGINSDIR`.
+- Diff stock 3.0.1 against the 3.0.1 `GeoServer.zip`. PF's complete set of customizations:
+  - removed: `etc\keystore`, `etc\realm.properties`, `GeoServer-uninstall.exe`, `logs\keepme.txt`
+  - added: `wrapper\jsl64.ini`, `start.ini`, `bin\startService.bat`/`stopService.bat`, `native\mssql-jdbc_auth-13.4.0.x64.dll`, and the sqlserver, control-flow and mssql-jdbc jars
+  - no stock file edited in place
+- Stock changes from 3.0.1 to 3.0.2:
+  - Jetty 12.1.12 → 12.1.14 and slf4j 2.0.18 → 2.0.20 (`start.default.ini`)
+  - `web.xml` adds the `RemoteIpFilter` (GEOS-12235) and Jakarta 6.1 schema
+  - `dispatcher-servlet.xml` moves to an XSD header
+  - `etc\` (incl. `webdefault-ee11.xml`) unchanged
+  - GeoTools 35.2, GWC 2.0.2; Marlin is still 0.9.4.8, so the `-Xbootclasspath` entry is unchanged
+- Staged stock 3.0.2 minus the four removed files, then added:
+  - `start.ini` = 3.0.2 `start.default.ini` with the four PF settings (A5, A17, A18)
+  - `jsl64.ini` from 3.0.1 plus `-XX:-UseBASE64Intrinsics` at the front of `cmdline=` (Java4Shell CVE-2026-114938 mitigation for JDK 21; remove once Temurin ships a fixed JDK)
+  - `startService.bat`/`stopService.bat` fixed to `GeoServerProjectFirma`, the service name since A17
+  - `gs-sqlserver-3.0.2.jar`, `gt-jdbc-sqlserver-35.2.jar` from `\\sitka\shares\Installs\GeoServer\geoserver-3.0.2-sqlserver-plugin\`
+  - **kept** `mssql-jdbc-13.4.0.jre11.jar` + the 13.4 auth DLL (the 3.0.2 plugin's `mssql-jdbc-13.6.0` would need a matching 13.6 DLL)
+  - `gs-control-flow-3.0.2.jar` from SourceForge `GeoServer/3.0.2/extensions/geoserver-3.0.2-control-flow-plugin.zip`. Verified as in A3: the OSGeo Maven jar matches its published `.sha1` (`b22e436d…277d`), and all 35 classes are identical to the SourceForge jar; only MANIFEST.MF differs.
+- Zipped as in A16: 392 entries, 116.8 MB. Round-trip checked with `Expand-Archive`: every file identical, empty `logs\` and `work\` present.
+
+Rollout checks:
+- After start, Server Status shows 3.0.2 and Modules lists `gs-control-flow` and the SQL Server store.
+- WFS GetFeature works through integrated security, and the A10/A11 checks pass.
+- Maps draw, and ArcGIS Pro can use a workspace endpoint.
+- Security → URL Checks is still on.
+- Record and commit any data_dir files 3.0.2 rewrites on first start.
+- `RemoteIpFilter` may change which client address control-flow's `user=6` limit sees behind ARR. Watch for 503/throttling complaints.
+- Afterwards: change the geomaster password on QA and prod, and delete `C:\sitka\ProjectFirma\GeoServer\data_dir\wfs\query\gsharvestprobe*.xml` on wallowa (evidence copied 2026-11-30).
