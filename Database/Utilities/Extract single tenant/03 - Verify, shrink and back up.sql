@@ -11,6 +11,8 @@ SET QUOTED_IDENTIFIER ON;
 SET ANSI_NULLS ON;
 GO
 SET NOCOUNT ON;
+-- Any runtime error ends the batch, so nothing after a failed step can reach BACKUP.
+SET XACT_ABORT ON;
 
 DECLARE @KeepTenantID    int            = 4;
 DECLARE @ConfirmDatabase sysname        = N'ProjectFirmaNCRP';
@@ -32,7 +34,14 @@ WHERE EXISTS (SELECT 1 FROM sys.columns c WHERE c.object_id = t.object_id AND c.
 SET @sql = N'SELECT TableName, Leftover FROM (' + STUFF(@sql, 1, 10, N'') + N') x(TableName, Leftover) WHERE Leftover > 0;';
 
 DECLARE @Leftovers TABLE (TableName nvarchar(300), Leftover bigint);
-INSERT @Leftovers EXEC sp_executesql @sql, N'@KeepTenantID int', @KeepTenantID;
+BEGIN TRY
+    INSERT @Leftovers EXEC sp_executesql @sql, N'@KeepTenantID int', @KeepTenantID;
+END TRY
+BEGIN CATCH
+    -- An empty @Leftovers after a failed query would otherwise read as "verified".
+    RAISERROR('Tenant verification query failed - not backing up.', 0, 1) WITH NOWAIT;
+    THROW;
+END CATCH
 IF EXISTS (SELECT 1 FROM @Leftovers)
 BEGIN
     SELECT * FROM @Leftovers;
