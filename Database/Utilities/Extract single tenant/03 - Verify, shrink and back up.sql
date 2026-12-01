@@ -40,6 +40,22 @@ BEGIN
 END
 RAISERROR('Verified: no rows for other tenants remain.', 0, 1) WITH NOWAIT;
 
+-- Step 2 re-enables a constraint WITHOUT validation when kept rows reference deleted rows.
+-- Such a database passes the check above but holds dangling references, so refuse to back it up.
+DECLARE @BadConstraints TABLE (TableName nvarchar(300), ConstraintName sysname, is_disabled bit, is_not_trusted bit);
+INSERT @BadConstraints
+SELECT OBJECT_SCHEMA_NAME(parent_object_id) + N'.' + OBJECT_NAME(parent_object_id), name, is_disabled, is_not_trusted
+FROM sys.foreign_keys WHERE is_disabled = 1 OR is_not_trusted = 1
+UNION ALL
+SELECT OBJECT_SCHEMA_NAME(parent_object_id) + N'.' + OBJECT_NAME(parent_object_id), name, is_disabled, is_not_trusted
+FROM sys.check_constraints WHERE is_disabled = 1 OR is_not_trusted = 1;
+IF EXISTS (SELECT 1 FROM @BadConstraints)
+BEGIN
+    SELECT * FROM @BadConstraints;
+    THROW 50000, 'Constraints are disabled or untrusted (listed above) - kept rows may reference deleted rows. Resolve step 2''s validation failures first.', 1;
+END
+RAISERROR('Verified: all constraints enabled and trusted.', 0, 1) WITH NOWAIT;
+
 ------------------------------------------------------------------------------------------
 -- 2. Reclaim space
 ------------------------------------------------------------------------------------------
