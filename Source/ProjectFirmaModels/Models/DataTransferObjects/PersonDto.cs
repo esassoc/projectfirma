@@ -11,7 +11,6 @@ namespace ProjectFirmaModels.Models.DataTransferObjects
         public string LastName { get; set; }
         public string Email { get; set; }
         public string Phone { get; set; }
-        public string PasswordPdfK2SaltHash { get; set; }
         public int EIPRoleID { get; set; }
         public DateTime CreateDate { get; set; }
         public DateTime? UpdateDate { get; set; }
