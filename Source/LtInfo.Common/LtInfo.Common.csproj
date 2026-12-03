@@ -408,6 +408,7 @@
     <Compile Include="MvcResults\CsvDownloadResult.cs" />
     <Compile Include="MvcResults\GridJsonNetJObjectResult.cs" />
     <Compile Include="Mvc\SitkaDefaultModelBinder.cs" />
+    <Compile Include="Mvc\SitkaDefaultModelBinderTest.cs" />
     <Compile Include="NunitSetupFixtureFirma.cs" />
     <Compile Include="ProcessUtility.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

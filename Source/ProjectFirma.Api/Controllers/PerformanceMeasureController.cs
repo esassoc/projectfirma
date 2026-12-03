@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Http;
+using LtInfo.Common;
 using LtInfo.Common.DesignByContract;
 using ProjectFirma.Api.Models;
 using ProjectFirmaModels;
@@ -36,10 +37,10 @@ namespace ProjectFirma.Api.Controllers
             var performanceMeasure = new PerformanceMeasure(performanceMeasureDto.PerformanceMeasureDisplayName,
                 measurementUnitType.MeasurementUnitTypeID, performanceMeasureType.PerformanceMeasureTypeID,
                 performanceMeasureDto.IsSummable, performanceMeasureDataSourceType.PerformanceMeasureDataSourceTypeID, performanceMeasureDto.CanBeChartedCumulatively);
-            performanceMeasure.CriticalDefinitions = performanceMeasureDto.CriticalDefinitions;
+            performanceMeasure.CriticalDefinitions = RichTextSanitizer.Sanitize(performanceMeasureDto.CriticalDefinitions);
             performanceMeasure.PerformanceMeasureDefinition = performanceMeasureDto.PerformanceMeasureDefinition;
-            performanceMeasure.ProjectReporting = performanceMeasureDto.ProjectReporting;
-            performanceMeasure.AdditionalInformation = performanceMeasureDto.AdditionalInformation;
+            performanceMeasure.ProjectReporting = RichTextSanitizer.Sanitize(performanceMeasureDto.ProjectReporting);
+            performanceMeasure.AdditionalInformation = RichTextSanitizer.Sanitize(performanceMeasureDto.AdditionalInformation);
 
             // create file resources for images in the Importance rich text
             var fileResourceDtos = performanceMeasureDto.FileResources;
@@ -148,9 +149,9 @@ namespace ProjectFirma.Api.Controllers
             }
 
             performanceMeasure.PerformanceMeasureDisplayName = performanceMeasureDto.PerformanceMeasureDisplayName;
-            performanceMeasure.CriticalDefinitions = performanceMeasureDto.CriticalDefinitions;
+            performanceMeasure.CriticalDefinitions = RichTextSanitizer.Sanitize(performanceMeasureDto.CriticalDefinitions);
             performanceMeasure.PerformanceMeasureDefinition = performanceMeasureDto.PerformanceMeasureDefinition;
-            performanceMeasure.ProjectReporting = performanceMeasureDto.ProjectReporting;
+            performanceMeasure.ProjectReporting = RichTextSanitizer.Sanitize(performanceMeasureDto.ProjectReporting);
             performanceMeasure.MeasurementUnitTypeID = measurementUnitType.MeasurementUnitTypeID;
             performanceMeasure.PerformanceMeasureTypeID = performanceMeasureType.PerformanceMeasureTypeID;
             performanceMeasure.PerformanceMeasureDataSourceTypeID = performanceMeasureDataSourceType.PerformanceMeasureDataSourceTypeID;
@@ -182,7 +183,7 @@ namespace ProjectFirma.Api.Controllers
                 return performanceMeasureImage;
             }).ToList();
 
-            performanceMeasure.AdditionalInformation = performanceMeasureDto.AdditionalInformation;
+            performanceMeasure.AdditionalInformation = RichTextSanitizer.Sanitize(performanceMeasureDto.AdditionalInformation);
             _databaseEntities.SaveChangesWithNoAuditing(Tenant.ActionAgendaForPugetSound.TenantID);
             var performanceMeasureReloaded = new PerformanceMeasureDto(performanceMeasure);
             return Ok(performanceMeasureReloaded);
@@ -240,7 +241,7 @@ namespace ProjectFirma.Api.Controllers
                 return NotFound();
             }
 
-            performanceMeasure.CriticalDefinitions = performanceMeasureDto.CriticalDefinitions;
+            performanceMeasure.CriticalDefinitions = RichTextSanitizer.Sanitize(performanceMeasureDto.CriticalDefinitions);
             _databaseEntities.SaveChangesWithNoAuditing(Tenant.ActionAgendaForPugetSound.TenantID);
             var performanceMeasureReloaded = new PerformanceMeasureSimpleDto(performanceMeasure);
             return Ok(performanceMeasureReloaded);
@@ -302,7 +303,7 @@ namespace ProjectFirma.Api.Controllers
                 return NotFound();
             }
 
-            performanceMeasure.AdditionalInformation = performanceMeasureDto.AdditionalInformation;
+            performanceMeasure.AdditionalInformation = RichTextSanitizer.Sanitize(performanceMeasureDto.AdditionalInformation);
             _databaseEntities.SaveChangesWithNoAuditing(Tenant.ActionAgendaForPugetSound.TenantID);
             var performanceMeasureReloaded = new PerformanceMeasureSimpleDto(performanceMeasure);
             return Ok(performanceMeasureReloaded);
@@ -320,7 +321,7 @@ namespace ProjectFirma.Api.Controllers
                 return NotFound();
             }
 
-            performanceMeasure.ProjectReporting = performanceMeasureDto.ProjectReporting;
+            performanceMeasure.ProjectReporting = RichTextSanitizer.Sanitize(performanceMeasureDto.ProjectReporting);
             _databaseEntities.SaveChangesWithNoAuditing(Tenant.ActionAgendaForPugetSound.TenantID);
             var performanceMeasureReloaded = new PerformanceMeasureSimpleDto(performanceMeasure);
             return Ok(performanceMeasureReloaded);

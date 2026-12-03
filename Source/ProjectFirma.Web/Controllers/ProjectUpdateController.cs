@@ -2623,7 +2623,7 @@ namespace ProjectFirma.Web.Controllers
             var emailsToSendTo = peopleToNotify.Select(x => x.Email).ToList();
             var emailsToReplyTo = new List<string> { FirmaWebConfiguration.DoNotReplyEmail };
 
-            var message = new MailMessage {Subject = viewModel.Subject, AlternateViews = {AlternateView.CreateAlternateViewFromString(viewModel.NotificationContent ?? string.Empty, null, "text/html")}};
+            var message = new MailMessage {Subject = viewModel.Subject, AlternateViews = {AlternateView.CreateAlternateViewFromString(RichTextSanitizer.Sanitize(viewModel.NotificationContent) ?? string.Empty, null, "text/html")}};
 
             NotificationModelExtensions.SendMessageAndLogNotification(message, emailsToSendTo, emailsToReplyTo, new List<string>(), peopleToNotify, DateTime.Now, new List<Project>(), NotificationType.Custom, MultiTenantHelpers.GetToolDisplayName());
 
@@ -2648,7 +2648,7 @@ namespace ProjectFirma.Web.Controllers
         public ActionResult SendPreviewOfCustomNotification(CustomNotificationViewModel viewModel)
         {
             var emailsToSendTo = new List<string> {CurrentPerson.Email};
-            var message = new MailMessage { Subject = viewModel.Subject, AlternateViews = { AlternateView.CreateAlternateViewFromString(viewModel.NotificationContent, null, "text/html") } };
+            var message = new MailMessage { Subject = viewModel.Subject, AlternateViews = { AlternateView.CreateAlternateViewFromString(RichTextSanitizer.Sanitize(viewModel.NotificationContent) ?? string.Empty, null, "text/html") } };
             NotificationModelExtensions.SendMessage(message, emailsToSendTo, new List<string>(), new List<string>(), MultiTenantHelpers.GetToolDisplayName());
             return CreateCustomNotification(viewModel);
         }
