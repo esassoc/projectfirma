@@ -2274,21 +2274,21 @@ namespace ProjectFirma.Web.Controllers
             if (basicsDiffContainer.HasChanged)
             {
                 var basicsDiffHelper = new HtmlDiff.HtmlDiff(basicsDiffContainer.OriginalHtml, basicsDiffContainer.UpdatedHtml);                
-                projectUpdateBatch.BasicsDiffLogHtmlString = new HtmlString(basicsDiffHelper.Build());
+                projectUpdateBatch.BasicsDiffLogHtmlString = RichText.ToSafeDiffHtml(basicsDiffHelper.Build());
             }            
 
             var reportedPerformanceMeasureDiffContainer = DiffReportedPerformanceMeasuresImpl(projectPrimaryKey);
             if (reportedPerformanceMeasureDiffContainer.HasChanged)
             {
                 var performanceMeasureDiffHelper = new HtmlDiff.HtmlDiff(reportedPerformanceMeasureDiffContainer.OriginalHtml, reportedPerformanceMeasureDiffContainer.UpdatedHtml);
-                projectUpdateBatch.ReportedPerformanceMeasureDiffLogHtmlString = new HtmlString(performanceMeasureDiffHelper.Build());
+                projectUpdateBatch.ReportedPerformanceMeasureDiffLogHtmlString = RichText.ToSafeDiffHtml(performanceMeasureDiffHelper.Build());
             }
 
             var expectedPerformanceMeasureDiffContainer = DiffExpectedPerformanceMeasuresImpl(projectPrimaryKey);
             if (expectedPerformanceMeasureDiffContainer.HasChanged)
             {
                 var performanceMeasureDiffHelper = new HtmlDiff.HtmlDiff(expectedPerformanceMeasureDiffContainer.OriginalHtml, expectedPerformanceMeasureDiffContainer.UpdatedHtml);
-                projectUpdateBatch.ExpectedPerformanceMeasureDiffLogHtmlString = new HtmlString(performanceMeasureDiffHelper.Build());
+                projectUpdateBatch.ExpectedPerformanceMeasureDiffLogHtmlString = RichText.ToSafeDiffHtml(performanceMeasureDiffHelper.Build());
             }
 
             // Call the correct diff format based on BudgetType
@@ -2296,7 +2296,7 @@ namespace ProjectFirma.Web.Controllers
             if (expendituresDiffContainer.HasChanged)
             {
                 var expendituresDiffHelper = new HtmlDiff.HtmlDiff(expendituresDiffContainer.OriginalHtml, expendituresDiffContainer.UpdatedHtml);
-                projectUpdateBatch.ExpendituresDiffLogHtmlString = new HtmlString(expendituresDiffHelper.Build());
+                projectUpdateBatch.ExpendituresDiffLogHtmlString = RichText.ToSafeDiffHtml(expendituresDiffHelper.Build());
             }
 
             // Call the correct diff format based on BudgetType
@@ -2304,21 +2304,21 @@ namespace ProjectFirma.Web.Controllers
             if (budgetsDiffContainer.HasChanged)
             {
                 var budgetsDiffHelper = new HtmlDiff.HtmlDiff(budgetsDiffContainer.OriginalHtml, budgetsDiffContainer.UpdatedHtml);
-                projectUpdateBatch.BudgetsDiffLogHtmlString = new HtmlString(budgetsDiffHelper.Build());
+                projectUpdateBatch.BudgetsDiffLogHtmlString = RichText.ToSafeDiffHtml(budgetsDiffHelper.Build());
             }
 
             var externalLinksDiffContainer = DiffExternalLinksImpl(projectPrimaryKey);
             if (externalLinksDiffContainer.HasChanged)
             {
                 var externalLinksDiffHelper = new HtmlDiff.HtmlDiff(externalLinksDiffContainer.OriginalHtml, externalLinksDiffContainer.UpdatedHtml);
-                projectUpdateBatch.ExternalLinksDiffLogHtmlString = new HtmlString(externalLinksDiffHelper.Build());
+                projectUpdateBatch.ExternalLinksDiffLogHtmlString = RichText.ToSafeDiffHtml(externalLinksDiffHelper.Build());
             }
 
             var notesDiffContainer = DiffNotesAndAttachmentsImpl(projectPrimaryKey);
             if (notesDiffContainer.HasChanged)
             {
                 var notesDiffHelper = new HtmlDiff.HtmlDiff(notesDiffContainer.OriginalHtml, notesDiffContainer.UpdatedHtml);
-                projectUpdateBatch.NotesDiffLogHtmlString = new HtmlString(notesDiffHelper.Build());
+                projectUpdateBatch.NotesDiffLogHtmlString = RichText.ToSafeDiffHtml(notesDiffHelper.Build());
             }
 
             // add organizations to the diff log
@@ -2326,7 +2326,7 @@ namespace ProjectFirma.Web.Controllers
             if (organizationsDiffContainer.HasChanged)
             {
                 var organizationsDiffHelper = new HtmlDiff.HtmlDiff(organizationsDiffContainer.OriginalHtml, organizationsDiffContainer.UpdatedHtml);
-                projectUpdateBatch.OrganizationsDiffLogHtmlString = new HtmlString(organizationsDiffHelper.Build());
+                projectUpdateBatch.OrganizationsDiffLogHtmlString = RichText.ToSafeDiffHtml(organizationsDiffHelper.Build());
             }
 
             // add contacts to the diff log
@@ -2334,7 +2334,7 @@ namespace ProjectFirma.Web.Controllers
             if (contactsDiffContainer.HasChanged)
             {
                 var contactsDiffHelper = new HtmlDiff.HtmlDiff(contactsDiffContainer.OriginalHtml, contactsDiffContainer.UpdatedHtml);
-                projectUpdateBatch.ContactsDiffLogHtmlString = new HtmlString(contactsDiffHelper.Build());
+                projectUpdateBatch.ContactsDiffLogHtmlString = RichText.ToSafeDiffHtml(contactsDiffHelper.Build());
             }
 
             // add custom attributes to the diff log
@@ -2342,7 +2342,7 @@ namespace ProjectFirma.Web.Controllers
             if (customAttributesDiffContainer.HasChanged)
             {
                 var customAttributesDiffHelper = new HtmlDiff.HtmlDiff(customAttributesDiffContainer.OriginalHtml, customAttributesDiffContainer.UpdatedHtml);
-                projectUpdateBatch.CustomAttributesDiffLogHtmlString = new HtmlString(customAttributesDiffHelper.Build());
+                projectUpdateBatch.CustomAttributesDiffLogHtmlString = RichText.ToSafeDiffHtml(customAttributesDiffHelper.Build());
             }
 
             // add classifications to the diff log
@@ -2356,7 +2356,7 @@ namespace ProjectFirma.Web.Controllers
                         projectUpdateBatch.ProjectUpdateBatchClassificationSystems.SingleOrDefault(x =>
                             x.ClassificationSystemID == classificationSystem.ClassificationSystemID)
                             ?? new ProjectUpdateBatchClassificationSystem(projectUpdateBatch, classificationSystem);
-                    projectUpdateBatchClassificationSystem.ProjectClassificationsDiffLogHtmlString = new HtmlString(classificationsDiffHelper.Build());
+                    projectUpdateBatchClassificationSystem.ProjectClassificationsDiffLogHtmlString = RichText.ToSafeDiffHtml(classificationsDiffHelper.Build());
                 }
             }
 
