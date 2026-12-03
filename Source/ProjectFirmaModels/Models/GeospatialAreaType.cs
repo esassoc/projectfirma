@@ -4,7 +4,7 @@ namespace ProjectFirmaModels.Models
 {
     public partial class GeospatialAreaType : IFirmaPage, IAuditableEntity
     {
-        public HtmlString GetFirmaPageContentHtmlString() => GeospatialAreaIntroContentHtmlString;
+        public HtmlString GetFirmaPageContentHtmlString() => LtInfo.Common.RichText.ToSafeHtml(GeospatialAreaIntroContentHtmlString);
 
         public string GetFirmaPageDisplayName() => GeospatialAreaTypeName;
         public bool HasPageContent() => !string.IsNullOrWhiteSpace(GeospatialAreaIntroContent);

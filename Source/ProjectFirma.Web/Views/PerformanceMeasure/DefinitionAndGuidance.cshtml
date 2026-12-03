@@ -32,7 +32,7 @@ Source code is available upon request via <support@sitkatech.com>.
     <h3 class="h3Popup">@MultiTenantHelpers.GetPerformanceMeasureName() Definition</h3>
     <div style="margin-left: 20px">
         <p>
-            @ViewDataTyped.PerformanceMeasure.PerformanceMeasureDefinition.ToHTMLFormattedString()
+            @HttpUtility.HtmlEncode(ViewDataTyped.PerformanceMeasure.PerformanceMeasureDefinition).ToHTMLFormattedString()
         </p>
     </div>
     <hr />
@@ -44,7 +44,7 @@ Source code is available upon request via <support@sitkatech.com>.
         }
         else
         {
-            <span>@ViewDataTyped.PerformanceMeasure.CriticalDefinitionsHtmlString</span>
+            <span>@ViewDataTyped.PerformanceMeasure.CriticalDefinitionsHtmlString.ToSafeHtml()</span>
         }
 
     </div>
@@ -57,7 +57,7 @@ Source code is available upon request via <support@sitkatech.com>.
         }
         else
         {
-            <span>@ViewDataTyped.PerformanceMeasure.ProjectReportingHtmlString</span>
+            <span>@ViewDataTyped.PerformanceMeasure.ProjectReportingHtmlString.ToSafeHtml()</span>
         }
 
     </div>

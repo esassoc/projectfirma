@@ -36,7 +36,7 @@ namespace ProjectFirmaModels.Models
 
         public string GetAuditDescriptionString() => GeospatialAreaName;
 
-        public HtmlString GetFirmaPageContentHtmlString() => GeospatialAreaDescriptionContentHtmlString;
+        public HtmlString GetFirmaPageContentHtmlString() => LtInfo.Common.RichText.ToSafeHtml(GeospatialAreaDescriptionContentHtmlString);
 
         public string GetFirmaPageDisplayName() => GeospatialAreaName;
 

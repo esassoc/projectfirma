@@ -21,7 +21,7 @@ Source code is available upon request via <support@sitkatech.com>.
 @using LtInfo.Common.ModalDialog
 @inherits ProjectFirma.Web.Views.Shared.ConfirmDialogForm
 <div>
-    @Html.Raw(ViewDataTyped.ConfirmMessage)
+    @LtInfo.Common.RichText.ToSafeHtml(ViewDataTyped.ConfirmMessage)
 </div>
 @if (ViewDataTyped.CanProceed)
 {

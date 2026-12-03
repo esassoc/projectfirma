@@ -53,9 +53,9 @@ namespace ProjectFirma.Web.Views.Shared
         {
             if (_fieldDefinitionData != null && _fieldDefinitionData.FieldDefinitionDataValueHtmlString != null)
             {
-               return _fieldDefinitionData.FieldDefinitionDataValueHtmlString;
+               return LtInfo.Common.RichText.ToSafeHtml(_fieldDefinitionData.FieldDefinitionDataValueHtmlString);
             }
-            return defaultDefinitionHtmlString ?? new HtmlString($"{fieldDefinitionLabel} not yet defined.");
+            return LtInfo.Common.RichText.ToSafeHtml(defaultDefinitionHtmlString) ?? new HtmlString($"{HttpUtility.HtmlEncode(fieldDefinitionLabel)} not yet defined.");
         }
     }
 }

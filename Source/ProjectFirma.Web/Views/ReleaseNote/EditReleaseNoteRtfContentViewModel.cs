@@ -39,7 +39,7 @@ namespace ProjectFirma.Web.Views.ReleaseNote
 
         public EditReleaseNoteRtfContentViewModel(ProjectFirmaModels.Models.ReleaseNote releaseNote)
         {
-            Note = releaseNote.NoteHtmlString;
+            Note = LtInfo.Common.RichText.ToSafeHtml(releaseNote.NoteHtmlString);
         }
 
         public void UpdateModel(ProjectFirmaModels.Models.ReleaseNote releaseNote, FirmaSession currentFirmaSession)

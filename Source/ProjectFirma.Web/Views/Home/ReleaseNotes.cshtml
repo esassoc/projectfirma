@@ -52,7 +52,7 @@
                     <tr>
                         <td class="summaryLayoutUpdateControls">@ModalDialogFormHelper.MakeEditIconLink(releaseNote.GetEditUrl(), string.Format("Edit Note for {0}", ViewDataTyped.EntityName), ViewDataTyped.CanEditNotes)</td>
                         <td class="summaryLayoutUpdateControls">@ModalDialogFormHelper.MakeDeleteLink(AgGridHtmlHelpers.DeleteIconBootstrap.ToString(), releaseNote.GetDeleteUrl(), new List<string>(), ViewDataTyped.CanEditNotes)</td>
-                        <td>@releaseNote.NoteHtmlString</td>
+                        <td>@releaseNote.NoteHtmlString.ToSafeHtml()</td>
                     </tr>
                 }
             </table>

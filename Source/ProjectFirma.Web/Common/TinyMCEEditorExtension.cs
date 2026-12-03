@@ -66,7 +66,7 @@ namespace ProjectFirma.Web.Common
             var modelValue = (HtmlString)metadata.Model;
             if (!editable)
             {
-                return modelValue;
+                return LtInfo.Common.RichText.ToSafeHtml(modelValue);
             }
             var modelID = helper.IdFor(expression).ToString();
 

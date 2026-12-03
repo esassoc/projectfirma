@@ -1112,7 +1112,7 @@ namespace ProjectFirma.Web.Controllers
         public PartialViewResult EditDescriptionInDialog(OrganizationPrimaryKey organizationPrimaryKey)
         {
             var organization = organizationPrimaryKey.EntityObject;
-            var viewModel = new EditRtfContentViewModel(organization.DescriptionHtmlString);
+            var viewModel = new EditRtfContentViewModel(organization.DescriptionHtmlString.ToSafeHtml());
             return ViewEditDescriptionInDialog(viewModel, organization);
         }
 

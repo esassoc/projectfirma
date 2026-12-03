@@ -136,7 +136,7 @@
         </div>
         @if (!string.IsNullOrWhiteSpace(ViewDataTyped.ClassificationSystem.ClassificationSystemListPageContent))
         {
-            @Html.Raw(ViewDataTyped.ClassificationSystem.ClassificationSystemListPageContentHtmlString)
+            @ViewDataTyped.ClassificationSystem.ClassificationSystemListPageContentHtmlString.ToSafeHtml()
         }
         else
         {
@@ -147,7 +147,7 @@
 else
 {
     <div>
-        @Html.Raw(ViewDataTyped.ClassificationSystem.ClassificationSystemListPageContentHtmlString)
+        @ViewDataTyped.ClassificationSystem.ClassificationSystemListPageContentHtmlString.ToSafeHtml()
     </div>
 }
 

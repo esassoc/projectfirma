@@ -111,17 +111,17 @@
             <div class="row resultsQuestions">
                 <div class="col-xs-12 col-sm-4 text-center">
                     <button type="button" class="btn btn-lg btn-block btn-firma questionButton active" onclick="jQuery('#accomplishmentsTab').tab('show')">
-                        @ViewDataTyped.TenantAttribute.AccomplishmentsDashboardAccomplishmentsButtonTextHtmlString
+                        @ViewDataTyped.TenantAttribute.AccomplishmentsDashboardAccomplishmentsButtonTextHtmlString.ToSafeHtml()
                     </button>
                 </div>
                 <div class="col-xs-12 col-sm-4 text-center">
                     <button type="button" class="btn btn-lg btn-block btn-firma questionButton" onclick="jQuery('#expendituresTab').tab('show')">
-                        @ViewDataTyped.TenantAttribute.AccomplishmentsDashboardExpendituresButtonTextHtmlString
+                        @ViewDataTyped.TenantAttribute.AccomplishmentsDashboardExpendituresButtonTextHtmlString.ToSafeHtml()
                     </button>
                 </div>
                 <div class="col-xs-12 col-sm-4 text-center">
                     <button type="button" class="btn btn-lg btn-block btn-firma questionButton" onclick="jQuery('#organizationsTab').tab('show')">
-                        @ViewDataTyped.TenantAttribute.AccomplishmentsDashboardOrganizationsButtonTextHtmlString
+                        @ViewDataTyped.TenantAttribute.AccomplishmentsDashboardOrganizationsButtonTextHtmlString.ToSafeHtml()
                     </button>
                 </div>
                 <div style="display: none;">

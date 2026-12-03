@@ -170,10 +170,10 @@ namespace ProjectFirma.Web.Controllers
         public PartialViewResult CustomPageDetails(CustomPagePrimaryKey customPagePrimaryKey)
         {
             var customPage = customPagePrimaryKey.EntityObject;
-            var customPageContentHtmlString = customPage.CustomPageContentHtmlString;
+            var customPageContentHtmlString = LtInfo.Common.RichText.ToSafeHtml(customPage.CustomPageContentHtmlString);
             if (!customPage.HasPageContent())
             {
-                customPageContentHtmlString = new HtmlString(string.Format("No page content for Page \"{0}\".", customPage.CustomPageDisplayName));
+                customPageContentHtmlString = new HtmlString(string.Format("No page content for Page \"{0}\".", HttpUtility.HtmlEncode(customPage.CustomPageDisplayName)));
             }
             var viewData = new CustomPageDetailsViewData(customPageContentHtmlString);
             return RazorPartialView<CustomPageDetails, CustomPageDetailsViewData>(viewData);

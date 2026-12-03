@@ -39,7 +39,7 @@ namespace ProjectFirma.Web.Views.ClassificationSystem
         
         public EditPageContentViewModel(ProjectFirmaModels.Models.ClassificationSystem classificationSystem)
         {
-            ClassificationSystemPageContentHtmlString = classificationSystem != null ? classificationSystem.ClassificationSystemListPageContentHtmlString : null;
+            ClassificationSystemPageContentHtmlString = classificationSystem != null ? LtInfo.Common.RichText.ToSafeHtml(classificationSystem.ClassificationSystemListPageContentHtmlString) : null;
         }
 
         public void UpdateModel(ProjectFirmaModels.Models.ClassificationSystem classificationSystem)
