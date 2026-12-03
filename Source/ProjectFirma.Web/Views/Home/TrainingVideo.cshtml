@@ -40,11 +40,19 @@
     <h2>Videos</h2>
     @foreach (var video in ViewDataTyped.TrainingVideos)
     {
+        var videoUrl = (video.VideoURL ?? string.Empty).Trim();
         <div class="col-md-6" style="margin-bottom: 20px;">
             <div style="background: #eee; border: 1px solid #ccc; padding: 5px 10px;"><strong>@video.VideoName</strong></div>
             <div style="background: #eee; border: 1px solid #ccc; padding: 5px 10px">
-                <iframe title="@video.VideoName" src="@video.VideoURL" allowfullscreen="" width="100%" height="344" frameborder="0"></iframe>
-                <p>@Html.Raw(video.VideoDescription) </p>
+                @if (LtInfo.Common.EmbedUrlPolicy.IsHttpsUrl(videoUrl))
+                {
+                    <iframe title="@video.VideoName" src="@videoUrl" allowfullscreen="" width="100%" height="344" frameborder="0"></iframe>
+                }
+                else
+                {
+                    <p><em>This video can't be shown because its URL is not an https link.</em></p>
+                }
+                <p>@video.VideoDescription </p>
                 <p>Uploaded on @video.VideoUploadDate.ToShortDateString()</p>
             </div>
         </div>

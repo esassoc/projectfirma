@@ -40,7 +40,7 @@
 @if (MultiTenantHelpers.HasSolicitations() && ViewDataTyped.Project.Solicitation != null)
 {
     <div>
-        @ViewDataTyped.Project.Solicitation.AttachmentInstructionsHtmlString
+        @LtInfo.Common.RichText.ToSafeHtml(ViewDataTyped.Project.Solicitation.AttachmentInstructionsHtmlString)
     </div>
 }
 

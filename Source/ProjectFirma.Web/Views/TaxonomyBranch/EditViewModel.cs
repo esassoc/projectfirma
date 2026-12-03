@@ -64,7 +64,7 @@ namespace ProjectFirma.Web.Views.TaxonomyBranch
         {
             TaxonomyBranchID = taxonomyBranch.TaxonomyBranchID;
             TaxonomyBranchName = taxonomyBranch.TaxonomyBranchName;
-            TaxonomyBranchDescription = taxonomyBranch.TaxonomyBranchDescriptionHtmlString;
+            TaxonomyBranchDescription = taxonomyBranch.TaxonomyBranchDescriptionHtmlString.ToSafeHtml();
             TaxonomyTrunkID = taxonomyBranch.TaxonomyTrunkID;
             ThemeColor = taxonomyBranch.ThemeColor;
         }

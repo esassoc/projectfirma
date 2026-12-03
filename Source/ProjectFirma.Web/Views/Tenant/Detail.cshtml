@@ -588,7 +588,7 @@
                         <tr>
                             <td>@classificationSystem.ClassificationSystemName</td>
                             <td>@classificationSystem.ClassificationSystemNamePlural</td>
-                            <td>@Html.Raw(classificationSystem.ClassificationSystemDefinition)</td>
+                            <td>@RichText.ToSafeHtml(classificationSystem.ClassificationSystemDefinition)</td>
                             <td>@classificationSystem.IsRequired.ToYesNo()</td>
                         </tr>
                     }

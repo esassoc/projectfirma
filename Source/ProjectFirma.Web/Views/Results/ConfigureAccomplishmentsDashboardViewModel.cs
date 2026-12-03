@@ -42,9 +42,9 @@ namespace ProjectFirma.Web.Views.Results
 
         public ConfigureAccomplishmentsDashboardViewModel(TenantAttribute tenantAttribute)
         {
-            AccomplishmentsButtonTextHtmlString = tenantAttribute.AccomplishmentsDashboardAccomplishmentsButtonTextHtmlString;
-            ExpendituresButtonTextHtmlString = tenantAttribute.AccomplishmentsDashboardExpendituresButtonTextHtmlString;
-            OrganizationsButtonTextHtmlString = tenantAttribute.AccomplishmentsDashboardOrganizationsButtonTextHtmlString;
+            AccomplishmentsButtonTextHtmlString = tenantAttribute.AccomplishmentsDashboardAccomplishmentsButtonTextHtmlString.ToSafeHtml();
+            ExpendituresButtonTextHtmlString = tenantAttribute.AccomplishmentsDashboardExpendituresButtonTextHtmlString.ToSafeHtml();
+            OrganizationsButtonTextHtmlString = tenantAttribute.AccomplishmentsDashboardOrganizationsButtonTextHtmlString.ToSafeHtml();
             FundingDisplayTypeID = tenantAttribute.AccomplishmentsDashboardFundingDisplayTypeID;
             IncludeReportingOrganizationType = tenantAttribute.AccomplishmentsDashboardIncludeReportingOrganizationType;
             RelationshipTypetoIncludeID = MultiTenantHelpers.GetOrganizationRelationshipTypeToReportInAccomplishmentsDashboard()?.OrganizationRelationshipTypeID;

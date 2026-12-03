@@ -5,7 +5,7 @@ namespace ProjectFirmaModels.Models
 {
     public partial class CustomPage : IFirmaPage, IAuditableEntity, IHaveASortOrder
     {
-        public HtmlString GetFirmaPageContentHtmlString() => CustomPageContentHtmlString;
+        public HtmlString GetFirmaPageContentHtmlString() => LtInfo.Common.RichText.ToSafeHtml(CustomPageContentHtmlString);
         public string GetFirmaPageDisplayName() => CustomPageDisplayName;
         public bool HasPageContent() => !string.IsNullOrWhiteSpace(CustomPageContent);
 

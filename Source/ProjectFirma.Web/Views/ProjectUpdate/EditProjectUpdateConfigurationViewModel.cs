@@ -85,9 +85,9 @@ namespace ProjectFirma.Web.Views.ProjectUpdate
             EnableProjectUpdateReminders = projectUpdateSetting?.EnableProjectUpdateReminders;
             SendPeriodicReminders = projectUpdateSetting?.SendPeriodicReminders;
             SendCloseOutNotification = projectUpdateSetting?.SendCloseOutNotification;
-            ProjectUpdateKickOffIntroContent = projectUpdateSetting?.ProjectUpdateKickOffIntroContentHtmlString;
-            ProjectUpdateReminderIntroContent = projectUpdateSetting?.ProjectUpdateReminderIntroContentHtmlString;
-            ProjectUpdateCloseOutIntroContent = projectUpdateSetting?.ProjectUpdateCloseOutIntroContentHtmlString;
+            ProjectUpdateKickOffIntroContent = projectUpdateSetting?.ProjectUpdateKickOffIntroContentHtmlString.ToSafeHtml();
+            ProjectUpdateReminderIntroContent = projectUpdateSetting?.ProjectUpdateReminderIntroContentHtmlString.ToSafeHtml();
+            ProjectUpdateCloseOutIntroContent = projectUpdateSetting?.ProjectUpdateCloseOutIntroContentHtmlString.ToSafeHtml();
             DaysBeforeCloseOutDateForReminder = projectUpdateSetting?.DaysBeforeCloseOutDateForReminder;
         }
 

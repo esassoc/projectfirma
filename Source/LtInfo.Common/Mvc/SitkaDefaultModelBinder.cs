@@ -159,6 +159,10 @@ namespace LtInfo.Common.Mvc
             return result;
         }
 
+        /// <summary>
+        /// Every TinyMCE field binds through here, so this is where posted rich text is sanitized before it reaches
+        /// a model (and the database). Markup that sanitizes away to nothing binds as null, like a blank field.
+        /// </summary>
         private static HtmlString TryModelBindHtmlString(ModelBindingContext bindingContext)
         {
             var modelName = bindingContext.ModelName;
@@ -167,7 +171,12 @@ namespace LtInfo.Common.Mvc
             {
                 return null;
             }
-            return new HtmlString(attemptedValue);
+            var sanitized = RichTextSanitizer.Sanitize(attemptedValue);
+            if (string.IsNullOrWhiteSpace(sanitized))
+            {
+                return null;
+            }
+            return new HtmlString(sanitized);
         }
     }
 }
