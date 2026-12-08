@@ -53,7 +53,7 @@ namespace ProjectFirma.Web.Views.TaxonomyLeaf
             Add($"# of {FieldDefinitionEnum.Project.ToType().GetFieldDefinitionLabelPluralized()}", a => a.GetAssociatedProjects(currentFirmaSession).Count, 90);
             Add($"# of {FieldDefinitionEnum.PerformanceMeasure.ToType().GetFieldDefinitionLabelPluralized()}", a => a.TaxonomyLeafPerformanceMeasures.Count, 90);
             Add("Sort Order", a => a.TaxonomyLeafSortOrder, 90, AgGridColumnFormatType.None);
-            Add("Description", a => a.TaxonomyLeafDescriptionHtmlString != null ? a.TaxonomyLeafDescriptionHtmlString : new HtmlString(string.Empty), 100, AgGridColumnFilterType.Html);
+            Add("Description", a => a.TaxonomyLeafDescriptionHtmlString != null ? a.TaxonomyLeafDescriptionHtmlString.ToSafeHtml() : new HtmlString(string.Empty), 100, AgGridColumnFilterType.Html);
 
         }
     }

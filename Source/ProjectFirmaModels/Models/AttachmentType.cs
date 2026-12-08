@@ -20,6 +20,6 @@ namespace ProjectFirmaModels.Models
         public string FieldDefinitionLabel => AttachmentTypeName;
 
         public HtmlString FieldDefinitionDataValueHtmlString => new HtmlString(
-            $"{AttachmentTypeDescription}{(NumberOfAllowedAttachments.HasValue ? $"<p class=\"smallExplanationText\"><strong>Maximum File Uploads:</strong> <span>{NumberOfAllowedAttachments} </span></p>" : string.Empty)}");
+            $"{HttpUtility.HtmlEncode(AttachmentTypeDescription)}{(NumberOfAllowedAttachments.HasValue ? $"<p class=\"smallExplanationText\"><strong>Maximum File Uploads:</strong> <span>{NumberOfAllowedAttachments} </span></p>" : string.Empty)}");
     }
 }

@@ -43,7 +43,7 @@ namespace ProjectFirma.Web.Views.Solicitation
             }
 
             Add($"{FieldDefinitionEnum.Solicitation.ToType().GetFieldDefinitionLabel()} Name", a => a.SolicitationName, 200, AgGridColumnFilterType.Text);
-            Add("Attachment Instructions", a => !string.IsNullOrEmpty(a.AttachmentInstructions) ? a.AttachmentInstructionsHtmlString : new HtmlString(string.Empty), 600, AgGridColumnFilterType.Html);
+            Add("Attachment Instructions", a => !string.IsNullOrEmpty(a.AttachmentInstructions) ? a.AttachmentInstructionsHtmlString.ToSafeHtml() : new HtmlString(string.Empty), 600, AgGridColumnFilterType.Html);
             Add("Is Active", a => a.IsActive.ToYesNo(), 65, AgGridColumnFilterType.SelectFilterStrict);
         }
     }

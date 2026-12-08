@@ -114,19 +114,19 @@ namespace ProjectFirma.Web.Models
 
             if (role.RoleID == Role.Normal.RoleID && normalUser.HasCustomFieldDefinition())
             {
-                return normalUser.GetFieldDefinitionData().FieldDefinitionDataValueHtmlString;
+                return normalUser.GetFieldDefinitionData().FieldDefinitionDataValueHtmlString.ToSafeHtml();
             }
             if (role.RoleID == Role.Normal.RoleID && !normalUser.HasCustomFieldDefinition())
             {
-                return normalUser.FieldDefinitionDefault.DefaultDefinitionHtmlString;
+                return normalUser.FieldDefinitionDefault.DefaultDefinitionHtmlString.ToSafeHtml();
             }
             if (role.RoleID == Role.ProjectSteward.RoleID && projectSteward.HasCustomFieldDefinition())
             {
-                return projectSteward.GetFieldDefinitionData().FieldDefinitionDataValueHtmlString;
+                return projectSteward.GetFieldDefinitionData().FieldDefinitionDataValueHtmlString.ToSafeHtml();
             }
             if (role.RoleID == Role.ProjectSteward.RoleID && projectSteward.HasCustomFieldDefinition())
             {
-                return projectSteward.FieldDefinitionDefault.DefaultDefinitionHtmlString;
+                return projectSteward.FieldDefinitionDefault.DefaultDefinitionHtmlString.ToSafeHtml();
             }
 
             return role.RoleDescription.ToHTMLFormattedString();

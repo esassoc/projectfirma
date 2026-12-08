@@ -218,13 +218,13 @@ namespace ProjectFirma.Web.Controllers
             switch (performanceMeasureRichTextType)
             {
                 case EditRtfContent.PerformanceMeasureRichTextType.CriticalDefinitions:
-                    rtfContent = performanceMeasure.CriticalDefinitionsHtmlString;
+                    rtfContent = performanceMeasure.CriticalDefinitionsHtmlString.ToSafeHtml();
                     break;
                 case EditRtfContent.PerformanceMeasureRichTextType.ProjectReporting:
-                    rtfContent = performanceMeasure.ProjectReportingHtmlString;
+                    rtfContent = performanceMeasure.ProjectReportingHtmlString.ToSafeHtml();
                     break;
                 case EditRtfContent.PerformanceMeasureRichTextType.AdditionalInformation:
-                    rtfContent = performanceMeasure.AdditionalInformationHtmlString;
+                    rtfContent = performanceMeasure.AdditionalInformationHtmlString.ToSafeHtml();
                     break;
                 default:
                     throw new ArgumentOutOfRangeException(

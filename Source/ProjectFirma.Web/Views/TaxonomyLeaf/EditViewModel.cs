@@ -63,7 +63,7 @@ namespace ProjectFirma.Web.Views.TaxonomyLeaf
         {
             TaxonomyLeafID = taxonomyLeaf.TaxonomyLeafID;
             TaxonomyLeafName = taxonomyLeaf.TaxonomyLeafName;
-            TaxonomyLeafDescription = taxonomyLeaf.TaxonomyLeafDescriptionHtmlString;
+            TaxonomyLeafDescription = taxonomyLeaf.TaxonomyLeafDescriptionHtmlString.ToSafeHtml();
             TaxonomyBranchID = taxonomyLeaf.TaxonomyBranchID;
             ThemeColor = taxonomyLeaf.ThemeColor;
         }

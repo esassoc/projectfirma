@@ -11,7 +11,7 @@
                             toolbar_mode: 'floating',
                             browser_spellcheck: true,
                             file_picker_types: 'image',
-                            images_file_types: 'jpg,svg,webp,gif',
+                            images_file_types: 'jpg,webp,gif',
                             image_title: true,
                             file_picker_callback: (cb, value, meta) => {
                               const input = document.createElement("input")

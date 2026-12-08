@@ -68,7 +68,7 @@ Source code is available upon request via <support@sitkatech.com>.
 <hr />
 
 <div id="htmlDiffResults" style="overflow-y: auto">
-    @Html.Raw(ViewDataTyped.HtmlDiffResult)
+    @LtInfo.Common.RichText.ToSafeDiffHtml(ViewDataTyped.HtmlDiffResult)
 </div>
 
 <script>

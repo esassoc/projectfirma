@@ -12,7 +12,7 @@ namespace ProjectFirmaModels.Models
 
         public int FieldDefinitionDataID { get; }
         public string FieldDefinitionLabel => ClassificationSystemName;
-        public HtmlString FieldDefinitionDataValueHtmlString => ClassificationSystemDefinitionHtmlString;      
+        public HtmlString FieldDefinitionDataValueHtmlString => LtInfo.Common.RichText.ToSafeHtml(ClassificationSystemDefinitionHtmlString);      
 
         public bool HasClassifications => Classifications.Any();
 

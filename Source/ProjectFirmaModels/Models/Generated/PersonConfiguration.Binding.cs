@@ -22,7 +22,6 @@ namespace ProjectFirmaModels.Models
             Property(x => x.LastName).HasColumnName(@"LastName").HasColumnType("varchar").IsRequired().IsUnicode(false).HasMaxLength(100);
             Property(x => x.Email).HasColumnName(@"Email").HasColumnType("varchar").IsRequired().IsUnicode(false).HasMaxLength(255);
             Property(x => x.Phone).HasColumnName(@"Phone").HasColumnType("varchar").IsOptional().IsUnicode(false).HasMaxLength(30);
-            Property(x => x.PasswordPdfK2SaltHash).HasColumnName(@"PasswordPdfK2SaltHash").HasColumnType("nvarchar").IsOptional().HasMaxLength(1000);
             Property(x => x.RoleID).HasColumnName(@"RoleID").HasColumnType("int").IsRequired();
             Property(x => x.CreateDate).HasColumnName(@"CreateDate").HasColumnType("datetime").IsRequired();
             Property(x => x.UpdateDate).HasColumnName(@"UpdateDate").HasColumnType("datetime").IsOptional();

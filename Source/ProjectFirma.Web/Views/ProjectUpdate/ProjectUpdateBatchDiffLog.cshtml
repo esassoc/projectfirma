@@ -39,7 +39,7 @@ Source code is available upon request via <support@sitkatech.com>.
         <div class="panel-body">
             @if (ViewDataTyped.ProjectUpdateBatch.BasicsDiffLogHtmlString != null)
             {
-                @Html.Raw(ViewDataTyped.ProjectUpdateBatch.BasicsDiffLogHtmlString)
+                @LtInfo.Common.RichText.ToSafeDiffHtml(ViewDataTyped.ProjectUpdateBatch.BasicsDiffLogHtmlString)
             }
             else
             {
@@ -55,7 +55,7 @@ Source code is available upon request via <support@sitkatech.com>.
         <div class="panel-body">
             @if (ViewDataTyped.ProjectUpdateBatch.CustomAttributesDiffLogHtmlString != null)
             {
-                @Html.Raw(ViewDataTyped.ProjectUpdateBatch.CustomAttributesDiffLogHtmlString)
+                @LtInfo.Common.RichText.ToSafeDiffHtml(ViewDataTyped.ProjectUpdateBatch.CustomAttributesDiffLogHtmlString)
             }
             else
             {
@@ -71,7 +71,7 @@ Source code is available upon request via <support@sitkatech.com>.
         <div class="panel-body">
             @if (ViewDataTyped.ProjectUpdateBatch.ExpectedPerformanceMeasureDiffLogHtmlString != null)
             {
-                @Html.Raw(ViewDataTyped.ProjectUpdateBatch.ExpectedPerformanceMeasureDiffLogHtmlString)
+                @LtInfo.Common.RichText.ToSafeDiffHtml(ViewDataTyped.ProjectUpdateBatch.ExpectedPerformanceMeasureDiffLogHtmlString)
             }
             else
             {
@@ -87,7 +87,7 @@ Source code is available upon request via <support@sitkatech.com>.
         <div class="panel-body">
             @if (ViewDataTyped.ProjectUpdateBatch.ReportedPerformanceMeasureDiffLogHtmlString != null)
             {
-                @Html.Raw(ViewDataTyped.ProjectUpdateBatch.ReportedPerformanceMeasureDiffLogHtmlString)
+                @LtInfo.Common.RichText.ToSafeDiffHtml(ViewDataTyped.ProjectUpdateBatch.ReportedPerformanceMeasureDiffLogHtmlString)
             }
             else
             {
@@ -103,7 +103,7 @@ Source code is available upon request via <support@sitkatech.com>.
         <div class="panel-body">
             @if (ViewDataTyped.ProjectUpdateBatch.ExpendituresDiffLogHtmlString != null)
             {
-                @Html.Raw(ViewDataTyped.ProjectUpdateBatch.ExpendituresDiffLogHtmlString)
+                @LtInfo.Common.RichText.ToSafeDiffHtml(ViewDataTyped.ProjectUpdateBatch.ExpendituresDiffLogHtmlString)
             }
             else
             {
@@ -119,7 +119,7 @@ Source code is available upon request via <support@sitkatech.com>.
         <div class="panel-body">
             @if (ViewDataTyped.ProjectUpdateBatch.BudgetsDiffLogHtmlString != null)
             {
-                @Html.Raw(ViewDataTyped.ProjectUpdateBatch.BudgetsDiffLogHtmlString)
+                @LtInfo.Common.RichText.ToSafeDiffHtml(ViewDataTyped.ProjectUpdateBatch.BudgetsDiffLogHtmlString)
             }
             else
             {
@@ -135,7 +135,7 @@ Source code is available upon request via <support@sitkatech.com>.
         <div class="panel-body">
             @if (ViewDataTyped.ProjectUpdateBatch.ExternalLinksDiffLogHtmlString != null)
             {
-                @Html.Raw(ViewDataTyped.ProjectUpdateBatch.ExternalLinksDiffLogHtmlString)
+                @LtInfo.Common.RichText.ToSafeDiffHtml(ViewDataTyped.ProjectUpdateBatch.ExternalLinksDiffLogHtmlString)
             }
             else
             {
@@ -151,7 +151,7 @@ Source code is available upon request via <support@sitkatech.com>.
         <div class="panel-body">
             @if (ViewDataTyped.ProjectUpdateBatch.NotesDiffLogHtmlString != null)
             {
-                @Html.Raw(ViewDataTyped.ProjectUpdateBatch.NotesDiffLogHtmlString)
+                @LtInfo.Common.RichText.ToSafeDiffHtml(ViewDataTyped.ProjectUpdateBatch.NotesDiffLogHtmlString)
             }
             else
             {
@@ -167,7 +167,7 @@ Source code is available upon request via <support@sitkatech.com>.
         <div class="panel-body">
             @if (ViewDataTyped.ProjectUpdateBatch.OrganizationsDiffLogHtmlString != null)
             {
-                @Html.Raw(ViewDataTyped.ProjectUpdateBatch.OrganizationsDiffLogHtmlString)
+                @LtInfo.Common.RichText.ToSafeDiffHtml(ViewDataTyped.ProjectUpdateBatch.OrganizationsDiffLogHtmlString)
             }
             else
             {
@@ -183,7 +183,7 @@ Source code is available upon request via <support@sitkatech.com>.
         <div class="panel-body">
             @if (ViewDataTyped.ProjectUpdateBatch.ContactsDiffLogHtmlString != null)
             {
-                @Html.Raw(ViewDataTyped.ProjectUpdateBatch.ContactsDiffLogHtmlString)
+                @LtInfo.Common.RichText.ToSafeDiffHtml(ViewDataTyped.ProjectUpdateBatch.ContactsDiffLogHtmlString)
             }
             else
             {
@@ -266,7 +266,7 @@ Source code is available upon request via <support@sitkatech.com>.
             {
                 foreach (var classificationSystem in ViewDataTyped.ProjectUpdateBatch.ProjectUpdateBatchClassificationSystems.OrderBy(x => x.ClassificationSystem.ClassificationSystemName))
                 {
-                    @Html.Raw(classificationSystem.ProjectClassificationsDiffLogHtmlString)
+                    @LtInfo.Common.RichText.ToSafeDiffHtml(classificationSystem.ProjectClassificationsDiffLogHtmlString)
                 }
             }
             else

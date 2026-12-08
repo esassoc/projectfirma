@@ -50,9 +50,9 @@ namespace ProjectFirma.Web.Views.FieldDefinition
 
         public EditViewModel(FieldDefinitionData fieldDefinitionData, FieldDefinitionDefault fieldDefinitionDefault)
         {
-            FieldDefinitionDataValue = fieldDefinitionData?.FieldDefinitionDataValueHtmlString;
+            FieldDefinitionDataValue = fieldDefinitionData?.FieldDefinitionDataValueHtmlString.ToSafeHtml();
             FieldDefinitionLabel = fieldDefinitionData?.FieldDefinitionLabel;
-            FieldDefinitionDefault = fieldDefinitionDefault != null && !string.IsNullOrWhiteSpace(fieldDefinitionDefault.DefaultDefinition) ? fieldDefinitionDefault.DefaultDefinitionHtmlString : new HtmlString("<p><em>not defined</em></p>");
+            FieldDefinitionDefault = fieldDefinitionDefault != null && !string.IsNullOrWhiteSpace(fieldDefinitionDefault.DefaultDefinition) ? fieldDefinitionDefault.DefaultDefinitionHtmlString.ToSafeHtml() : new HtmlString("<p><em>not defined</em></p>");
         }
 
         public void UpdateModel(FieldDefinitionData fieldDefinitionData, FieldDefinitionDefault fieldDefinitionDefault, DatabaseEntities databaseEntities)

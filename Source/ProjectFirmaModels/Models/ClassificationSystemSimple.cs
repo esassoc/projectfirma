@@ -41,7 +41,7 @@ namespace ProjectFirmaModels.Models
             TenantID = classificationSystem.TenantID;
             ClassificationSystemName = classificationSystem.ClassificationSystemName;
             ClassificationSystemNamePlural = classificationSystem.ClassificationSystemNamePlural;
-            ClassificationSystemDefinition = classificationSystem.ClassificationSystemDefinitionHtmlString;
+            ClassificationSystemDefinition = LtInfo.Common.RichText.ToSafeHtml(classificationSystem.ClassificationSystemDefinitionHtmlString);
             ClassificationSystemPageContent = classificationSystem.ClassificationSystemListPageContent;
             CanDelete = !classificationSystem.Classifications.Any();
             IsRequired = classificationSystem.IsRequired;

@@ -24,6 +24,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using LtInfo.Common;
 using LtInfo.Common.Models;
 using ProjectFirma.Web.Common;
 using ProjectFirmaModels;
@@ -31,7 +32,7 @@ using ProjectFirmaModels.Models;
 
 namespace ProjectFirma.Web.Views.TrainingVideo
 {
-    public class EditViewModel : FormViewModel
+    public class EditViewModel : FormViewModel, IValidatableObject
     {
         [Required]
         public int? TrainingVideoID { get; set; }
@@ -93,7 +94,7 @@ namespace ProjectFirma.Web.Views.TrainingVideo
             trainingVideo.VideoName = VideoName;
             trainingVideo.VideoDescription = VideoDescription;
             trainingVideo.VideoUploadDate = VideoUploadDate.HasValue ? VideoUploadDate.Value : DateTime.Today;
-            trainingVideo.VideoURL = VideoURL;
+            trainingVideo.VideoURL = VideoURL?.Trim();
 
             var newTrainingVideoRoles = new List<TrainingVideoRole>();
 
@@ -127,6 +128,16 @@ namespace ProjectFirma.Web.Views.TrainingVideo
                 allTrainingVideoRoles,
                 (x, y) => x.TrainingVideoID == y.TrainingVideoID && x.RoleID == y.RoleID,
                 HttpRequestStorage.DatabaseEntities);
+        }
+
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            // The training page embeds this URL in an iframe, so only an absolute https URL is accepted.
+            if (!string.IsNullOrWhiteSpace(VideoURL) && !EmbedUrlPolicy.IsHttpsUrl(VideoURL.Trim()))
+            {
+                yield return new SitkaValidationResult<EditViewModel, string>(
+                    "The video URL must be an https link, for example https://www.youtube.com/embed/...", x => x.VideoURL);
+            }
         }
     }
 }

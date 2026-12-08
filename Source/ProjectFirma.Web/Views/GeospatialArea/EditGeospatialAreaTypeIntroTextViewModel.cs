@@ -39,7 +39,7 @@ namespace ProjectFirma.Web.Views.GeospatialArea
         
         public EditGeospatialAreaTypeIntroTextViewModel(ProjectFirmaModels.Models.GeospatialAreaType geospatialAreaType)
         {
-            GeospatialAreaIntroContentHtmlString = geospatialAreaType?.GeospatialAreaIntroContentHtmlString;
+            GeospatialAreaIntroContentHtmlString = LtInfo.Common.RichText.ToSafeHtml(geospatialAreaType?.GeospatialAreaIntroContentHtmlString);
         }
 
         public void UpdateModel(ProjectFirmaModels.Models.GeospatialAreaType geospatialAreaType)

@@ -59,7 +59,7 @@ namespace ProjectFirma.Web.Views.Solicitation
         {
             SolicitationID = solicitation.SolicitationID;
             SolicitationName = solicitation.SolicitationName;
-            AttachmentInstructions = solicitation.AttachmentInstructionsHtmlString;
+            AttachmentInstructions = solicitation.AttachmentInstructionsHtmlString.ToSafeHtml();
             IsActive = solicitation.IsActive;
         }
 

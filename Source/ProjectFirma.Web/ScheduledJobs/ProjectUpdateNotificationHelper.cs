@@ -31,7 +31,7 @@ namespace ProjectFirma.Web.ScheduledJobs
             FileResourceInfo toolLogo, string toolDisplayName, int tenantID)
         {
             ContactSupportEmail = contactSupportEmail;
-            IntroContent = introContent;
+            IntroContent = LtInfo.Common.RichTextSanitizer.Sanitize(introContent);
             ReminderEmailSubject = reminderSubject;
             ToolLogo = toolLogo;
             ToolName = toolDisplayName;

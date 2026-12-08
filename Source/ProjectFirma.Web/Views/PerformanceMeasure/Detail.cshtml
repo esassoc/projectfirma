@@ -164,7 +164,7 @@
                                 }
                                 <div class="row">
                                     <div class="col-xs-5 fieldLabel text-right"><label>Description</label></div>
-                                    <div class="col-xs-7">@ViewDataTyped.PerformanceMeasure.PerformanceMeasureDefinition.ToHTMLFormattedString()</div>
+                                    <div class="col-xs-7">@HttpUtility.HtmlEncode(ViewDataTyped.PerformanceMeasure.PerformanceMeasureDefinition).ToHTMLFormattedString()</div>
                                 </div>
                                 @if (MultiTenantHelpers.DisplaySimpleAccomplishmentDashboard() && ViewDataTyped.IsAdmin)
                                 {
@@ -259,7 +259,7 @@
                             <div class="panel-body">
                                 <div class="row">
                                     <div class="col-xs-12">
-                                        @ViewDataTyped.PerformanceMeasure.AdditionalInformationHtmlString
+                                        @ViewDataTyped.PerformanceMeasure.AdditionalInformationHtmlString.ToSafeHtml()
                                     </div>
                                 </div>
                             </div>
@@ -292,7 +292,7 @@
                                         Critical Definitions @ModalDialogFormHelper.MakeEditIconLink(ViewDataTyped.EditCriticalDefinitionsUrl, string.Format("Edit Critical Definitions: {0}", ViewDataTyped.PerformanceMeasure.PerformanceMeasureDisplayName), 800, ViewDataTyped.UserHasPerformanceMeasureOverviewManagePermissions)
                                     </div>
                                     <div class="col-md-9 col-xs-7">
-                                        @ViewDataTyped.PerformanceMeasure.CriticalDefinitionsHtmlString
+                                        @ViewDataTyped.PerformanceMeasure.CriticalDefinitionsHtmlString.ToSafeHtml()
                                     </div>
                                 </div>
                                 <hr />
@@ -301,7 +301,7 @@
                                         @ViewDataTyped.FieldDefinitionForProject.GetFieldDefinitionLabel() Reporting Instructions @ModalDialogFormHelper.MakeEditIconLink(ViewDataTyped.EditProjectReportingUrl, string.Format("Edit {0} Reporting: {1}", ViewDataTyped.FieldDefinitionForProject.GetFieldDefinitionLabel(), ViewDataTyped.PerformanceMeasure.PerformanceMeasureDisplayName), 800, ViewDataTyped.UserHasPerformanceMeasureOverviewManagePermissions)
                                     </div>
                                     <div class="col-md-9 col-xs-7">
-                                        @ViewDataTyped.PerformanceMeasure.ProjectReportingHtmlString
+                                        @ViewDataTyped.PerformanceMeasure.ProjectReportingHtmlString.ToSafeHtml()
                                     </div>
                                 </div>
                             </div>

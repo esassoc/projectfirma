@@ -42,7 +42,7 @@ namespace ProjectFirma.Web.Views.CustomPage
         
         public EditHtmlContentInDialogViewModel(ProjectFirmaModels.Models.CustomPage customPage)
         {
-            CustomPageContentHtmlString = customPage != null ? customPage.CustomPageContentHtmlString : null;
+            CustomPageContentHtmlString = customPage != null ? customPage.CustomPageContentHtmlString.ToSafeHtml() : null;
         }
 
         public void UpdateModel(ProjectFirmaModels.Models.CustomPage customPage, DatabaseEntities databaseEntities)

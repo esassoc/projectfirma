@@ -36,7 +36,7 @@ namespace ProjectFirma.Web.Models
         /// <summary>
         /// Constructor for building a new object with MaximalConstructor required fields in preparation for insert into database
         /// </summary>
-        public PersonSimple(int personID, Guid personGuid, string firstName, string lastName, string email, string phone, string passwordPdfK2SaltHash, int roleID, DateTime createDate, DateTime? updateDate, DateTime? lastActivityDate, bool isActive, int organizationID, Guid? webServiceAccessToken, string organizationShortNameIfAvailable)
+        public PersonSimple(int personID, Guid personGuid, string firstName, string lastName, string email, string phone, int roleID, DateTime createDate, DateTime? updateDate, DateTime? lastActivityDate, bool isActive, int organizationID, Guid? webServiceAccessToken, string organizationShortNameIfAvailable)
             : this()
         {
             PersonID = personID;
@@ -46,7 +46,6 @@ namespace ProjectFirma.Web.Models
             FullNameWithOrgShortName = MakeFullNameWithOrgShortName(FirstName, LastName, organizationShortNameIfAvailable, isActive);
             Email = email;
             Phone = phone;
-            PasswordPdfK2SaltHash = passwordPdfK2SaltHash;
             RoleID = roleID;
             CreateDate = createDate;
             UpdateDate = updateDate;
@@ -69,7 +68,6 @@ namespace ProjectFirma.Web.Models
             FullNameWithOrgShortName = MakeFullNameWithOrgShortName(FirstName, LastName, person.Organization.GetOrganizationShortNameIfAvailable(), person.IsActive);
             Email = person.Email;
             Phone = person.Phone;
-            PasswordPdfK2SaltHash = person.PasswordPdfK2SaltHash;
             RoleID = person.RoleID;
             CreateDate = person.CreateDate;
             UpdateDate = person.UpdateDate;
@@ -95,7 +93,6 @@ namespace ProjectFirma.Web.Models
         public string FullNameWithOrgShortName { get; set; }
         public string Email { get; set; }
         public string Phone { get; set; }
-        public string PasswordPdfK2SaltHash { get; set; }
         public int RoleID { get; set; }
         public DateTime CreateDate { get; set; }
         public DateTime? UpdateDate { get; set; }

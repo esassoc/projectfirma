@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Http;
+using LtInfo.Common;
 using LtInfo.Common.DesignByContract;
 using ProjectFirma.Api.Models;
 using ProjectFirmaModels.Models;
@@ -40,7 +41,7 @@ namespace ProjectFirma.Api.Controllers
             organization.KeystoneOrganizationGuid = organizationDto.OrganizationGuid;
             organization.OrganizationShortName = organizationDto.OrganizationShortName;
             organization.OrganizationUrl = organizationDto.OrganizationUrl;
-            organization.Description = organizationDto.Description;
+            organization.Description = RichTextSanitizer.Sanitize(organizationDto.Description);
             if (organizationDto.LogoFileResource != null)
             {
                 var fileResourceDto = organizationDto.LogoFileResource;
@@ -91,7 +92,7 @@ namespace ProjectFirma.Api.Controllers
             organization.OrganizationTypeID = organizationDto.OrganizationTypeID;
             organization.IsActive = organizationDto.IsActive;
             organization.OrganizationUrl = organizationDto.OrganizationUrl;
-            organization.Description = organizationDto.Description;
+            organization.Description = RichTextSanitizer.Sanitize(organizationDto.Description);
             if (organizationDto.LogoFileResource != null)
             {
                 var fileResourceDto = organizationDto.LogoFileResource;
@@ -152,7 +153,7 @@ namespace ProjectFirma.Api.Controllers
                 return NotFound();
             }
 
-            organization.Description = organizationDto.Description;
+            organization.Description = RichTextSanitizer.Sanitize(organizationDto.Description);
 
             var fileResourceDtos = organizationDto.FileResources;
             var fileResourceMimeTypes = fileResourceDtos.ToDictionary(x => new { x.FileResourceGUID, x.FileResourceMimeTypeName },

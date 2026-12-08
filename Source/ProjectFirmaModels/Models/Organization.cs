@@ -115,7 +115,7 @@ namespace ProjectFirmaModels.Models
                    canStewardProjectsOrganization.OrganizationID == OrganizationID;
         }
 
-        public HtmlString GetFirmaPageContentHtmlString() => DescriptionHtmlString;
+        public HtmlString GetFirmaPageContentHtmlString() => LtInfo.Common.RichText.ToSafeHtml(DescriptionHtmlString);
 
         public string GetFirmaPageDisplayName() => GetDisplayName();
 

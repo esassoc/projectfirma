@@ -26,7 +26,7 @@ namespace ProjectFirmaModels.Models
     {
         public HtmlString GetFirmaPageContentHtmlString()
         {
-            return FirmaPageContentHtmlString;
+            return LtInfo.Common.RichText.ToSafeHtml(FirmaPageContentHtmlString);
         }
 
         public string GetFirmaPageDisplayName() => FirmaPageType.FirmaPageTypeDisplayName;

@@ -60,7 +60,7 @@ namespace ProjectFirma.Web.Views.TaxonomyTrunk
         {
             TaxonomyTrunkID = taxonomyTrunk.TaxonomyTrunkID;
             TaxonomyTrunkName = taxonomyTrunk.TaxonomyTrunkName;
-            TaxonomyTrunkDescription = taxonomyTrunk.TaxonomyTrunkDescriptionHtmlString;
+            TaxonomyTrunkDescription = taxonomyTrunk.TaxonomyTrunkDescriptionHtmlString.ToSafeHtml();
             ThemeColor = taxonomyTrunk.ThemeColor;
         }
 

@@ -66,7 +66,7 @@ namespace ProjectFirma.Web.Common
             var modelValue = (HtmlString)metadata.Model;
             if (!editable)
             {
-                return modelValue;
+                return LtInfo.Common.RichText.ToSafeHtml(modelValue);
             }
             var modelID = helper.IdFor(expression).ToString();
 
@@ -130,7 +130,7 @@ namespace ProjectFirma.Web.Common
                             toolbar_mode: '{4}',
                             browser_spellcheck: true,
                             file_picker_types: 'image',
-                            images_file_types: 'jpg,svg,webp,gif',
+                            images_file_types: 'jpg,webp,gif',
                             image_title: true,
                             {3}{5}
                             setup: function (editor) {{

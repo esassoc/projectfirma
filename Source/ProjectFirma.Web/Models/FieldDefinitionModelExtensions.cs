@@ -28,9 +28,9 @@ namespace ProjectFirma.Web.Models
             var fieldDefinitionData = fieldDefinition.GetFieldDefinitionData();
             if (fieldDefinitionData != null && !String.IsNullOrWhiteSpace(fieldDefinitionData.FieldDefinitionDataValueHtmlString?.ToString()))
             {
-                return fieldDefinitionData.FieldDefinitionDataValueHtmlString;
+                return LtInfo.Common.RichText.ToSafeHtml(fieldDefinitionData.FieldDefinitionDataValueHtmlString);
             }
-            return fieldDefinition.FieldDefinitionDefault.DefaultDefinitionHtmlString;
+            return LtInfo.Common.RichText.ToSafeHtml(fieldDefinition.FieldDefinitionDefault.DefaultDefinitionHtmlString);
         }
 
         public static string GetFieldDefinitionLabel(this FieldDefinition fieldDefinition)

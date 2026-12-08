@@ -20,7 +20,7 @@ Source code is available upon request via <support@sitkatech.com>.
 -----------------------------------------------------------------------*@
 @inherits ProjectFirma.Web.Views.ProjectUpdate.ReturnDialogForm
 <div>
-    @Html.Raw(ViewDataTyped.ConfirmMessage)
+    @LtInfo.Common.RichText.ToSafeHtml(ViewDataTyped.ConfirmMessage)
 </div>
 @using (Html.BeginForm())
 {
