@@ -254,10 +254,19 @@ namespace ProjectFirma.Web.Models
                 errors.Add(new ValidationResult($"Implementation Start Year cannot be before the Planning/Design. Values for the following Project are invalid:<br/>{projectsWithBadYears}"));
             }
 
-            // completion year (required if project stage is Completed)
-            if (pendingProjectBasicsStageImports.Any(x => ProjectStage.Completed.ProjectStageDisplayName.ToLower().Trim().Equals(x.ProjectStage?.ToLower().Trim()) && string.IsNullOrEmpty(x.CompletionYear)))
+            // completion year (required if project stage is Completed or Post-Implementation; enforced by CK_Project_CompletionYearHasToBeSetWhenStageIsInCompletedOrPostImplementation)
+            var stagesRequiringCompletionYear = new List<string>
             {
-                errors.Add(new ValidationResult($"Completion Year cannot be blank in any row where Project Stage is {ProjectStage.Completed.ProjectStageDisplayName}."));
+                ProjectStage.Completed.ProjectStageDisplayName.ToLower().Trim(),
+                ProjectStage.PostImplementation.ProjectStageDisplayName.ToLower().Trim()
+            };
+            var projectsMissingCompletionYear = pendingProjectBasicsStageImports
+                .Where(x => x.ProjectStage != null && stagesRequiringCompletionYear.Contains(x.ProjectStage.ToLower().Trim()) && string.IsNullOrWhiteSpace(x.CompletionYear))
+                .ToList();
+            if (projectsMissingCompletionYear.Any())
+            {
+                var projectNamesMissingCompletionYear = string.Join("<br/>", projectsMissingCompletionYear.Select(x => $"{x.ProjectName} ({x.ProjectStage})"));
+                errors.Add(new ValidationResult($"Completion Year cannot be blank in any row where Project Stage is {ProjectStage.Completed.ProjectStageDisplayName} or {ProjectStage.PostImplementation.ProjectStageDisplayName}. Values for the following Projects are missing:<br/>{projectNamesMissingCompletionYear}"));
             }
 
             // completion year must be integer for all rows
